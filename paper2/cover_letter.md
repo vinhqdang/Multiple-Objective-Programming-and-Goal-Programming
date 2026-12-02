@@ -12,6 +12,8 @@ All data are public (BIS, OECD, NATO, SEC EDGAR), and the code that reproduces e
 
 Sincerely,
 
-Quang-Vinh Dang
+Quang-Vinh Dang (corresponding author)
 British University Vietnam, Hung Yen, Vietnam
 vinh.dq4@buv.edu.vn
+
+on behalf of the co-authors Hoang-Viet Vu (British University Vietnam) and Son P. Nguyen (University of Economics Ho Chi Minh City, Vietnam)

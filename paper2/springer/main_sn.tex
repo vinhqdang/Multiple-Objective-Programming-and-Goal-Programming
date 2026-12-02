@@ -8,7 +8,10 @@
 \begin{document}
 \title[Revealed Aspiration Levels]{Revealed Aspiration Levels: Inverse Interval Goal Programming for Recovering the Targets Behind Public Decisions}
 \author*[1]{\fnm{Quang-Vinh} \sur{Dang}}\email{vinh.dq4@buv.edu.vn}
+\author[1]{\fnm{Hoang-Viet} \sur{Vu}}\email{30066555@st.buv.edu.vn}
+\author[2]{\fnm{Son P.} \sur{Nguyen}}\email{sonnp.3393@ueh.edu.vn}
 \affil*[1]{\orgname{British University Vietnam}, \orgaddress{\city{Hung Yen}, \country{Vietnam}}}
+\affil[2]{\orgname{University of Economics Ho Chi Minh City (UEH)}, \orgaddress{\city{Ho Chi Minh City}, \country{Vietnam}}}
 \abstract{Governments, central banks and firms announce targets, but what they pursue can only be read from what they do. We recover aspiration levels from sequential decisions by an inverse interval goal program with an adjustment cost. For one goal with a quadratic adjustment cost, the optimal policy has a closed form, the least-absolute-deviations estimator is computed exactly in polynomial time, and it is consistent and asymptotically normal, with the variance of a band edge inversely proportional to the share of decisions that stop at it. Among 23 aid donors, a combined test at a 10\% false discovery rate finds nonlinear state dependence that partial adjustment cannot produce for one to three donors; Sweden and Norway reveal targets of 0.90 and 0.98\% of GNI, close to their national 1\% goals, although the comparison depends on how the state is measured, while most EU donors reveal targets well below their 0.7\% commitment. NATO allies' revealed lower edge rose from about 2\% to 3.2\% of GDP after 2022, a shift the bootstrap separates but the profile loss does not. For several goals the results are partial: a mixed-integer formulation certifies only small instances, a multistart heuristic carries no guarantee, and the implied inflation targets of fourteen central banks are no closer to the stated targets than a constant 2.5\%. The goal program does not predict decisions better than simple rules; its use is in reading aspiration levels, and how much the data say about them must be checked case by case.}
 \keywords{Goal programming, Inverse optimization, Aspiration levels, Revealed preferences, Mixed-integer programming, Central banks, Public budgets}
 \maketitle
@@ -350,15 +353,20 @@ Decisions are small and noisy relative to their variation, and aims change over 
 \section{Conclusion}\label{sec:concl}
 Inverse interval goal programming turns a sequence of decisions into aspiration levels, tolerance bands and step sizes. The structure of goal programs makes the problem tractable and its identification transparent. For aid donors the revealed aspirations differ from each other and from the common 0.7\% norm, and for central banks they are within about 0.6 pp of known inflation targets on average, no closer than a constant; how much the data say about them must be checked case by case, with the profile loss, the bootstrap and tests against simpler rules.
 
+\section*{Acknowledgements}
+This research is partly funded by University of Economics Ho Chi Minh City (UEH), Vietnam.
+
 \section*{Declarations}
+\begingroup\renewcommand{\labelitemi}{$\bullet$}
 \begin{itemize}
-\item Funding: No funding was received for conducting this study.
-\item Competing interests: The author has no competing interests to declare that are relevant to the content of this article.
+\item Funding: This research is partly funded by University of Economics Ho Chi Minh City (UEH), Vietnam.
+\item Competing interests: The authors have no competing interests to declare that are relevant to the content of this article.
 \item Ethics approval and consent to participate: Not applicable; the study uses only published aggregate data.
 \item Data availability: All data are publicly available from the Bank for International Settlements, the OECD, NATO and SEC EDGAR; download scripts are provided with the code.
 \item Code availability: The code and data that reproduce all tables and figures are available at \url{https://github.com/vinhqdang/Multiple-Objective-Programming-and-Goal-Programming}.
-\item Author contribution: The sole author designed the study, carried out the analysis and wrote the manuscript.
+\item Author contribution: Quang-Vinh Dang led the study design, the analysis and the writing. All authors contributed to the study and read and approved the final manuscript.
 \end{itemize}
+\endgroup
 
 
 \begin{appendices}
