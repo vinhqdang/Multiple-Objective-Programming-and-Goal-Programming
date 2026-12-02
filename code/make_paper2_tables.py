@@ -17,9 +17,9 @@ if os.path.exists("results/bootstrap_cb_100_summary.csv"):
     b = pd.read_csv("results/bootstrap_cb_100_summary.csv")
     def q(v): return "unbounded" if not np.isfinite(v) else (f"${v:.2f}$" if v < 0 else f"{v:.2f}")
     full = pd.concat([e.set_index("country").tau_pi, c.set_index("country").tau_pi])
-    L = [r"\begin{tabular}{lrrrrrrr}\toprule", r"Bank & Stated & \hd{$\hat\tau$\\(full)} & \hd{$\hat\tau$\\(light)} & 5\% & Median & 95\% & \hd{Degenerate\\replicates} \\\midrule"]
+    L = [r"\begin{tabular}{lrrrrrr}\toprule", r"Bank & Stated & $\hat\tau$ & 5\% & Median & 95\% & \hd{Degenerate\\replicates} \\\midrule"]
     for _, r in b.iterrows():
-        L.append(f"{r.country} & {r.stated:.1f} & {full[r.country]:.2f} & {r.point_light:.2f} & {q(r.lo)} & {q(r.med)} & {q(r.hi)} & {int(r.n_degenerate)} of {int(r.n_rep)}\\\\")
+        L.append(f"{r.country} & {r.stated:.1f} & {full[r.country]:.2f} & {q(r.lo)} & {q(r.med)} & {q(r.hi)} & {int(r.n_degenerate)} of {int(r.n_rep)}\\\\")
     L.append(r"\bottomrule\end{tabular}"); open("paper2/tab_cb_bootstrap.tex", "w").write("\n".join(L))
 print("ok")
 
