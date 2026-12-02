@@ -93,3 +93,43 @@ def tau_set_profile(x, D, alpha, rel=0.02, step=0.005, lo=None, hi=None):
     taus = np.arange(lo, hi + step / 2, step); prof = profile_tau(x, D, alpha, taus)
     best = prof.min(); ok = taus[prof <= best * (1 + rel) + 1e-12]
     return ok.min(), ok.max(), best, (len(ok) == ((ok.max() - ok.min()) / step + 1).round())   # last: contiguous?
+
+
+# ---- O(T^3 log T) variant: for each e the cost in omega is swept over its sorted breakpoints -------------------
+
+def _upper_best_sweep(z, D, E, om_max):
+    """Same minimum as _upper_best, by a breakpoint sweep. For fixed e the cost
+    sum_{z_t>e} |D_t - min(z_t - e, omega)| is piecewise linear in omega: term t has slope -1 on [0, min(D_t, r_t)),
+    slope +1 on (D_t, r_t) when D_t < r_t, and slope 0 beyond r_t = z_t - e. Sorting the at most 2T breakpoints and
+    accumulating slopes evaluates the cost at every breakpoint in O(T log T)."""
+    best = np.full(len(E), np.inf); arg = np.zeros(len(E))
+    for i, e in enumerate(E):
+        m = z > e
+        if not m.any():
+            best[i], arg[i] = 0.0, 0.0; continue
+        r, d = z[m] - e, D[m]
+        c0 = np.abs(d).sum()                                   # cost at omega = 0
+        dd = np.clip(d, 0.0, None)                             # first breakpoint of term t is min(max(D_t,0), r_t)
+        first = np.minimum(dd, r)
+        # slope changes: at `first` from -1 to (+1 if D_t < r_t else 0); at r_t from +1 to 0 when D_t < r_t
+        lt = dd < r
+        pos = np.concatenate([first, r[lt]]); dl = np.concatenate([np.where(lt, 2.0, 1.0), -np.ones(lt.sum())])
+        # terms with D_t <= 0 start with slope +1 instead of -1: their `first` is 0 and the jump there is +2 from -1
+        keep = pos <= om_max
+        pos, dl = pos[keep], dl[keep]
+        o = np.argsort(pos, kind="stable"); pos, dl = pos[o], dl[o]
+        pts = np.concatenate([[0.0], pos, [om_max]])
+        slope = -float(len(r)) + np.concatenate([[0.0], np.cumsum(dl)])   # slope on [pts[j], pts[j+1])
+        val = c0 + np.concatenate([[0.0], np.cumsum(slope * np.diff(pts))])
+        k = val.argmin(); best[i], arg[i] = val[k], pts[k]
+    return best, arg
+
+def solve_fixed_alpha_sweep(x, D, alpha, om_max=None):
+    """solve_fixed_alpha with the O(T log T) sweep per candidate e (O(T^3 log T) in total)."""
+    global _upper_best
+    old = _upper_best
+    try:
+        _upper_best = _upper_best_sweep
+        return solve_fixed_alpha(x, D, alpha, om_max)
+    finally:
+        _upper_best = old
