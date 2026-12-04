@@ -1,6 +1,6 @@
-"""Exact quadratic-cost K = 2 MILP (migp_quad._build, no fixed states, default M = 30, Omega = 5, delta = 1e-3) on
+"""Exact quadratic-cost K = 2 MILP (migp_quad._build, no fixed states, default M = 30, Omega = 5) on
 synthetic instances from k2_study.instance: T in {10, 15, 20, 30}, three fixed seeds each, decision noise 0.05,
-HiGHS with one thread and a 600 s limit per run. Records status, incumbent (objective = mean absolute decision
+delta = 0, i.e. the exact delta-free formulation; HiGHS with one thread and a 600 s limit per run. Records status, incumbent (objective = mean absolute decision
 error), dual bound, relative gap, run time, fitted parameters and the loss at the true parameters.
 Writes results/milp_small.csv (rewritten after every run)."""
 import sys, time, warnings; sys.path.insert(0, "code"); warnings.filterwarnings("ignore")
@@ -12,6 +12,7 @@ TL = 600
 SEEDS = [2001, 2002, 2003]
 
 def solve(X, D, D0_loss, time_limit=TL, **kw):
+    kw.setdefault("delta", 0.0)
     p, V = Q._build(X, D, **kw)
     t0 = time.time()
     p.solve(solver=cp.HIGHS, time_limit=time_limit, threads=1)

@@ -32,9 +32,11 @@ def _build(X, D_obs, Omega=5.0, M=30.0, Dmax=8.0, alpha_bounds=(0.05, 3.0), delt
     Dd, OP, OM = row(d), row(op), row(om)
     cons = [al >= alpha_bounds[0], al <= alpha_bounds[1], op <= Omega, om <= Omega, cp.abs(c) <= M, d <= M,
             r >= D_obs - D, r >= D - D_obs, cp.abs(D) <= Dmax,
-            G - Dd <= M * a, G - Dd >= -M * (1 - a), s <= a, G - Dd <= M * s, G - Dd >= delta - M * (1 - s),
+            # states (a,s): (0,0) residual <= 0, p = 0; (1,0) residual = 0, p in [0, omega+]; (1,1) residual >= 0, p = omega+
+            # delta = 0 gives the exact (delta-free) formulation; delta > 0 adds a strictness margin to state (1,1)
+            G - Dd >= -M * (1 - a), s <= a, G - Dd <= M * s, G - Dd >= delta - M * (1 - s),
             p <= Omega * a, p <= OP, p >= OP - Omega * (1 - s),
-            -G - Dd <= M * l, -G - Dd >= -M * (1 - l), z <= l, -G - Dd <= M * z, -G - Dd >= delta - M * (1 - z),
+            -G - Dd >= -M * (1 - l), z <= l, -G - Dd <= M * z, -G - Dd >= delta - M * (1 - z),
             q <= Omega * l, q <= OM, q >= OM - Omega * (1 - z),
             D == cp.sum(p - q, axis=1)]                                     # stationarity of the strictly convex F_t
     if fix is not None:
